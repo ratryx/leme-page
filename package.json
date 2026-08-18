@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.2.6",
     "@fontsource/manrope": "^5.2.6",
+    "@vercel/analytics": "^1.5.0",
     "clsx": "^2.1.1",
     "embla-carousel-autoplay": "^8.5.2",
     "embla-carousel-react": "^8.5.2",

@@ -52,9 +52,50 @@ export const specialties = [
   { title: "Estética dental", description: "Planejamento individual para valorizar seu sorriso sem apagar sua identidade.", icon: ScanFace },
 ];
 
-// Substitua estes textos por depoimentos reais autorizados assim que estiverem disponíveis.
 export const testimonials = [
-  { quote: "Espaço reservado para um relato real sobre acolhimento, segurança e experiência durante o tratamento.", name: "Depoimento real em breve", treatment: "Paciente Leme" },
-  { quote: "Aqui poderá entrar a percepção de um paciente sobre o planejamento, a equipe e a naturalidade do resultado.", name: "Depoimento real em breve", treatment: "Paciente Leme" },
-  { quote: "Use este espaço para publicar somente avaliações verificadas e autorizadas pelos pacientes da clínica.", name: "Depoimento real em breve", treatment: "Paciente Leme" },
+  {
+    name: "Nair Eugenia",
+    source: "Google",
+    quote: "Minha experiência com está clínica Odontológica foi a melhor que já vi, todos os profissionais são de alto padrão, só tenho agradecer. Foram três implantes que realizei, outros procedimentos como restauração, limpeza e clareamento, estou muito satisfeita. Recomendo! Obrigada a todos!",
+  },
+  {
+    name: "Teca Teca",
+    source: "Google",
+    quote: "Para mim não teve equipe melhor, em qualidade, atendendo tempo do tratamento. Todos muitos simpáticos, sempre prontos a ajudar e resolver. Passei pelo primeiro atendimento e não procurei outro. Parabéns para todos da clínica. Atendimento top!",
+  },
+  {
+    name: "K Eduardo",
+    source: "Google",
+    quote: "Sensacional, super bem atendido, profissionais de alto nível, me deram uma segurança fantástica, sempre muito prestativos, local muito bem preparado para atendimento, limpo e organizado. Eles também têm uma parceria com uma excelente empresa que produz o material para o tratamento. Recomendo!",
+  },
+  {
+    name: "Isamara Fonseca",
+    source: "Google",
+    quote: "Precisei de urgência e fui super bem atendida e com o problema solucionado! Equipe totalmente qualificada, ética e simpática! Tratamento exclusivo desde a recepção! Parabéns a todos da equipe Leme.",
+  },
+  {
+    name: "Marcelo Batalioto",
+    source: "Google",
+    quote: "Foi uma experiência muito positiva. Toda a equipe é acolhedora e gentil. Os profissionais demonstram muita competência. Todo o processo ocorreu com muita transparência, cordialidade e profissionalismo. Recomendo!",
+  },
+  {
+    name: "Luiz Oliveira",
+    source: "Google",
+    quote: "Fiz implantes na clínica e o atendimento foi nota 10, Dr. Gabriel super atencioso, Dr. Matheus e todas as meninas são super educadas. Indico para todo mundo. Preço TOP!",
+  },
+  {
+    name: "Regina C. De Faria",
+    source: "Google",
+    quote: "Profissionais dedicados, esperando sempre nos proporcionar conforto e satisfação nos seus trabalhos realizados.",
+  },
+  {
+    name: "Ivanil Landim",
+    source: "Google",
+    quote: "Bem atendido, bem acolhido por todos os colaboradores, serviço de qualidade, facilidade no pagamento.",
+  },
+  {
+    name: "Laís de Fátima",
+    source: "WhatsApp",
+    quote: "Leme Odontologia, a experiência que tive superou minhas expectativas, tanto no atendimento pré como pós. Profissionais da maior competência, secretárias de um carinho e simpatia que nos fazem sentir em casa. E o ambiente super limpo, com tecnologia de ponta. Amei tudo, super recomendo, nota 10.",
+  },
 ];

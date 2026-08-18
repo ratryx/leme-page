@@ -3,6 +3,7 @@
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { track } from "@vercel/analytics";
 import {
   ArrowDownRight,
   ArrowLeft,
@@ -24,6 +25,15 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import { HeroVisual } from "@/components/hero-visual";
 import { clinic, navigation, specialties, stats, testimonials, WHATSAPP_URL } from "./content";
+
+// TODO: substituir por arquivo original em alta resolução fornecido pela clínica.
+const CLAREAMENTO_IMAGE = "/images/clareamento.png";
+// TODO: substituir por arquivo original em alta resolução fornecido pela clínica.
+const NATURALIDADE_IMAGE = "/images/naturalidade.png";
+
+function trackWhatsAppClick(location: string) {
+  track("WhatsApp Click", { location });
+}
 
 const reveal = {
   initial: { opacity: 0, y: 22 },
@@ -53,7 +63,7 @@ function Header() {
         <nav className="desktop-nav" aria-label="Navegação principal">
           {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </nav>
-        <a className="button button-small header-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+        <a className="button button-small header-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("header_desktop")}>
           Agendar avaliação
         </a>
         <button className="menu-button" onClick={() => setOpen(true)} aria-label="Abrir menu" aria-expanded={open}>
@@ -70,7 +80,7 @@ function Header() {
                 <a key={href} href={href} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</a>
               ))}
             </nav>
-            <a className="button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Agendar pelo WhatsApp</a>
+            <a className="button" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => { trackWhatsAppClick("menu_mobile"); setOpen(false); }}>Agendar pelo WhatsApp</a>
           </motion.div>
         )}
       </AnimatePresence>
@@ -123,19 +133,19 @@ function SpecialtyGrid() {
 }
 
 function Testimonials() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" }, [Autoplay({ delay: 5200, stopOnInteraction: true })]);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 }, [Autoplay({ delay: 7800, stopOnInteraction: true })]);
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
   return (
     <div>
       <div className="embla" ref={emblaRef}>
         <div className="embla-container">
-          {testimonials.map((item, index) => (
-            <div className="embla-slide" key={index}>
+          {testimonials.map((item) => (
+            <div className="embla-slide" key={item.name}>
               <article className="testimonial-card">
                 <div className="quote-mark">“</div>
                 <p>{item.quote}</p>
-                <footer><span>{item.name}</span><small>{item.treatment}</small></footer>
+                <footer><span>{item.name}</span><small>via {item.source}</small></footer>
               </article>
             </div>
           ))}
@@ -163,7 +173,7 @@ export default function Home() {
             <h1>Seu sorriso.<br /><em>Naturalmente</em> seu.</h1>
             <p className="hero-text">Implantes, estética e cuidado clínico com planejamento individual, segurança e resultados que respeitam quem você é.</p>
             <div className="hero-actions">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="button"><MessageCircle size={19} />Agendar avaliação</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="button" onClick={() => trackWhatsAppClick("hero")}><MessageCircle size={19} />Agendar avaliação</a>
               <a href="#especialidades" className="text-link">Conheça os tratamentos <ArrowDownRight size={18} /></a>
             </div>
             <div className="hero-trust">
@@ -206,7 +216,7 @@ export default function Home() {
       <section id="resultados" className="section-pad result-section">
         <div className="container result-grid">
           <motion.div className="result-image-wrap" {...reveal}>
-            <Image src="/images/clareamento.png" alt="Resultado real de clareamento dental apresentado pela Leme Odontologia" fill sizes="(max-width: 768px) 100vw, 48vw" className="result-image" />
+            <Image src={CLAREAMENTO_IMAGE} alt="Resultado real de clareamento dental apresentado pela Leme Odontologia" fill sizes="(max-width: 768px) 100vw, 48vw" className="result-image" />
             <div className="result-badge"><Sparkles size={18} />Resultado apresentado pela clínica</div>
           </motion.div>
           <div className="result-copy">
@@ -217,13 +227,13 @@ export default function Home() {
               <li><Sparkles />Técnica individualizada</li>
               <li><CalendarCheck />Acompanhamento do resultado</li>
             </motion.ul>
-            <motion.a {...reveal} href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="text-link gold">Quero avaliar meu sorriso <MoveRight /></motion.a>
+            <motion.a {...reveal} href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="text-link gold" onClick={() => trackWhatsAppClick("antes_depois")}>Quero avaliar meu sorriso <MoveRight /></motion.a>
           </div>
         </div>
       </section>
 
       <section className="editorial-section">
-        <Image src="/images/naturalidade.png" alt="Detalhe de resultado odontológico com aparência natural" fill sizes="100vw" className="editorial-image" />
+        <Image src={NATURALIDADE_IMAGE} alt="Detalhe de resultado odontológico com aparência natural" fill sizes="100vw" className="editorial-image" />
         <div className="editorial-overlay" />
         <div className="container editorial-content">
           <motion.p className="eyebrow light" {...reveal}><span />Estética com intenção</motion.p>
@@ -252,7 +262,7 @@ export default function Home() {
         <div className="container">
           <div className="testimonial-heading-row">
             <SectionHeading eyebrow="Experiências" title={<>Quem cuida do sorriso<br /><em>também cuida de histórias.</em></>} />
-            <p className="placeholder-note">Espaços preparados para depoimentos reais autorizados.</p>
+            <p className="placeholder-note">Avaliações reais compartilhadas pela clínica via Google e WhatsApp.</p>
           </div>
           <Testimonials />
         </div>
@@ -277,20 +287,20 @@ export default function Home() {
           <p className="eyebrow light"><span />Seu momento</p>
           <h2>Vamos cuidar do seu sorriso?</h2>
           <p>Converse com a equipe e agende sua avaliação.</p>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="button button-light"><MessageCircle />Agendar pelo WhatsApp</a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="button button-light" onClick={() => trackWhatsAppClick("cta_final")}><MessageCircle />Agendar pelo WhatsApp</a>
         </div>
       </section>
 
       <footer className="footer">
         <div className="container footer-grid">
           <div><Logo /><p>Odontologia com planejamento,<br />segurança e naturalidade.</p></div>
-          <div><strong>Contato</strong><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{clinic.phone}</a><a href="https://instagram.com/lemeodontologia" target="_blank" rel="noreferrer"><Instagram />{clinic.instagram}</a></div>
+          <div><strong>Contato</strong><a href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick("footer_contact")}>{clinic.phone}</a><a href="https://instagram.com/lemeodontologia" target="_blank" rel="noreferrer"><Instagram />{clinic.instagram}</a></div>
           <div><strong>Clínica</strong><p>{clinic.address}</p><p>{clinic.cro}<br />{clinic.clinicCro}</p></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Leme Odontologia</span><span>Resultados variam de acordo com cada caso. Avaliação profissional necessária.</span></div>
       </footer>
 
-      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Agendar avaliação pelo WhatsApp"><MessageCircle /><span>Agendar</span></a>
+      <a className="whatsapp-float" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Agendar avaliação pelo WhatsApp" onClick={() => trackWhatsAppClick("floating_button")}><MessageCircle /><span>Agendar</span></a>
     </main>
   );
 }

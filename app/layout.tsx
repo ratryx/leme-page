@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://leme-odontologia.vercel.app";
 
 const display = localFont({
   src: [
@@ -20,15 +23,24 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lemeodontologia.com.br"),
+  metadataBase: new URL(siteUrl),
   title: "Leme Odontologia | Implantes e Estética em Taubaté",
   description: "Implantes, estética e clínica geral em Taubaté e Tremembé. Agende sua avaliação na Leme Odontologia.",
+  alternates: { canonical: siteUrl },
   openGraph: {
     title: "Leme Odontologia — Naturalidade, segurança e cuidado",
     description: "+1.000 sorrisos transformados em Taubaté e Tremembé.",
     type: "website",
     locale: "pt_BR",
+    url: siteUrl,
+    siteName: "Leme Odontologia",
     images: [{ url: "/images/leme-feed.png", width: 1399, height: 939 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Leme Odontologia — Naturalidade, segurança e cuidado",
+    description: "+1.000 sorrisos transformados em Taubaté e Tremembé.",
+    images: ["/images/leme-feed.png"],
   },
 };
 
@@ -37,6 +49,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@context": "https://schema.org",
     "@type": ["Dentist", "MedicalBusiness"],
     name: "Leme Odontologia",
+    url: siteUrl,
+    image: `${siteUrl}/images/leme-feed.png`,
     telephone: "+55 12 99634-5460",
     address: {
       "@type": "PostalAddress",
@@ -54,9 +68,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+      <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      </head>
       <body>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        <Analytics />
       </body>
     </html>
   );
